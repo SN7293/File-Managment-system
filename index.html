@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Modern File Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>📁 File Manager</h2>
+
+        <input type="text" id="newFolder" placeholder="New folder name">
+        <button onclick="addFolder()">+ Create Folder</button>
+
+        <ul id="folderList"></ul>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+        <header class="topbar">
+            <input type="text" id="search" placeholder="Search files..." onkeyup="searchFiles()">
+            <label class="upload-btn">
+                Upload
+                <input type="file" multiple hidden onchange="handleFiles(this.files)">
+            </label>
+        </header>
+
+        <!-- Drag & Drop -->
+        <div class="drop-zone" id="dropZone">
+            <p>Drag & Drop files here</p>
+            <span>or click Upload</span>
+        </div>
+
+        <!-- Files -->
+        <div class="files" id="fileGrid"></div>
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
